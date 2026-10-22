@@ -191,3 +191,7 @@ parallels_for_mac.txt
 
 # Editor extension local state
 .vscode-office-viewer.json
+
+# MCP secrets
+mcp.env
+.mcp.env

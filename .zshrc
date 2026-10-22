@@ -192,3 +192,11 @@ alias jf='open -a Jellyfin && sleep 4 && caffeinate -s -w $(pgrep -x jellyfin) &
 
 # YE - PC-YY (Yasin) via SSH
 alias ye-pc='ssh -p 2222 YY@y-engineering.tplinkdns.com'
+# The following lines have been added by Docker Desktop to enable Docker CLI completions.
+fpath=(/Users/k/.docker/completions $fpath)
+autoload -Uz compinit
+(( ${+_comps[docker]} )) || compinit
+# End of Docker CLI completions
+
+# Added by Antigravity IDE
+export PATH="/Users/k/.antigravity-ide/antigravity-ide/bin:$PATH"

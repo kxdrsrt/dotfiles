@@ -62,12 +62,12 @@
     # "calibre"                             # temporarily skipped — re-enable on WiFi
     "claude" # AI assistant by Anthropic
     "claude-code@latest" # AI-powered code assistant (rolling release channel)
-    "conductor" # AI-powered file manager
-    "cursor" # Code editor with AI assistance
+    # "conductor" # AI-powered file manager
+    # "cursor" # Code editor with AI assistance
     "discord" # Voice, video, and text chat
     "figma" # Vector graphics editor
     "imageoptim" # Image optimization tool
-    "jellyfin" # Self-hosted media server (Apple Silicon VideoToolbox HWA)
+    # "jellyfin" # Self-hosted media server (Apple Silicon VideoToolbox HWA)
     "karabiner-elements" # Keyboard customization tool
     "microsoft-edge" # Microsoft's Chromium browser
     "microsoft-teams" # Communication platform
@@ -77,8 +77,8 @@
     "notion-calendar" # Calendar companion for Notion
     "nvidia-geforce-now" # Cloud gaming service
     "obsidian" # Knowledge base and note-taking app
-    "playcover-community" # iOS app sideloader for Apple Silicon
-    "protonvpn" # ProtonVPN client
+    # "playcover-community" # iOS app sideloader for Apple Silicon
+    # "protonvpn" # ProtonVPN client
     "tailscale-app" # VPN and zero-config networking
     "telegram" # Messaging app
     "thebrowsercompany-dia" # The Browser Company's Dia
@@ -88,12 +88,12 @@
   # ── ARM-specific MAS Apps ───────────────────────────────────────────────────
   homebrew.masApps = {
     "Apple Configurator" = 1037126344; # iOS device manager
-    "Brother iPrint&Scan" = 1193539993; # Brother printer app
+    # "Brother iPrint&Scan" = 1193539993; # Brother printer app
     "Equinox" = 1591510203; # Dynamic wallpapers
     "finanzblick" = 993109868; # Banking app
     "Flow" = 1423210932; # Pomodoro timer
     "Goodnotes" = 1444383602; # Note-taking app
-    "Microsoft OneNote" = 784801555; # Note-taking
+    # "Microsoft OneNote" = 784801555; # provided by the microsoft-office cask
     "Shazam" = 897118787; # Music identifier
     "Video Converter" = 1518836004; # Video converter
     "TestFlight" = 899247664; # Apple beta testing platform

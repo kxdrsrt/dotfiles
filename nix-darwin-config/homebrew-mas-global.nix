@@ -13,7 +13,15 @@
   # by default, which otherwise refuses untrusted taps and aborts activation.
   homebrew.taps = [
     {
+      name = "driceroland/tap";
+      trusted = true;
+    }
+    {
       name = "supabase/tap";
+      trusted = true;
+    }
+    {
+      name = "tuguidragos/tap";
       trusted = true;
     }
   ];
@@ -21,7 +29,8 @@
   homebrew.brews = [
     "mas" # Mac App Store CLI
     "gh" # GitHub CLI
-    "jackett" # Torrent indexer proxy for qBittorrent search (port 9117)
+    # "jackett" # Torrent indexer proxy for qBittorrent search (port 9117)
+    "mole" # macOS cleanup and optimization tool
     "smartmontools" # Disk health monitoring
     "wakeonlan" # Send magic packets to wake network devices
   ];
@@ -33,20 +42,23 @@
     # "altserver"                             # Server to sideload iOS apps
     # "android-file-transfer"                  # File transfer for Android devices
     # "anki"                                  # Flashcard learning app
-    "appcleaner" # Thorough uninstaller
+    # "appcleaner" # Thorough uninstaller
+    "artcraft" # ArtCraft
     # "audiate"                               # Audio transcription and editing with AI
-    "betterdisplay" # Advanced display management
+    # "betterdisplay" # Advanced display management
     # "blender"                               # Open-source 3D creation suite
     # "canva"                                 # Web-based graphic design tool
     # "chatbox"                               # All-in-one AI assistant client
     # "chatgpt"                               # Desktop client for ChatGPT
     "coconutbattery" # Battery monitoring tool
+    # "compositor" # WYSIWYG LaTeX editor
     "deepl" # AI-powered translation tool
+    "driceroland/tap/search" # Search app from driceroland/tap
     "docker-desktop" # Docker Desktop container runtime and CLI
     # "diffusionbee"                          # GUI for Stable Diffusion on Apple Silicon
     "displaylink" # Drivers for USB displays
     # "framer"                                # Interactive design prototyping tool
-    "flutter" # Flutter SDK
+    # "flutter" # Flutter SDK
     "google-chrome" # Google's web browser
     # "google-drive"                          # Cloud storage sync
     # "handbrake"                             # Video transcoder
@@ -55,30 +67,32 @@
     # "jan"                                   # Local AI assistant
     # "kap"                                   # Minimal Screen recorder
     # "linearmouse"                           # Mouse and trackpad customization
-    "localsend" # Cross-platform local file sharing
+    # "localsend" # Cross-platform local file sharing
     # "mac-mouse-fix"                          # Mouse customization utility
     # "macwhisper"                            # Audio transcription tool
     # "malwarebytes"                          # Anti-malware software
     # "mathpix-snipping-tool"                 # OCR tool for math equations
     # "mem"                                   # AI-powered note-taking
-    "microsoft-auto-update" # Microsoft app updater
-    "microsoft-office" # Office productivity suite
+    # "microsoft-auto-update" # Microsoft app updater
+    # "microsoft-office" # Office productivity suite
     "mos" # Smooth scrolling utility
     # "netspot"                               # WiFi analyzer
     # "nook"                                  # Minimal WebKit browser (beta)
     # "obs"                                   # Streaming and recording software
     # "opencore-patcher"                      # macOS patcher for unsupported Macs
     # "openvpn-connect"                       # VPN client
-    "pearcleaner" # Advanced Mac cleaner
+    # "pearcleaner" # Advanced Mac cleaner
     # "qbittorrent"                              # Deprecated 2026-09-01 (fails_gatekeeper_check) — managed via activation script in apps/QBittorrent.nix
     # "quickwhisper"                          # Quick voice transcription
-    # "raycast"                               # Replaced by Raycast (installed manually)
+    "raycast"                               # Powerful Spotlight alternative
     "rectangle" # Window management tool
     "rustdesk" # Remote desktop software
     "shottr" # Screenshot tool
     "spotify" # Music streaming service
     # "steam"                                 # Gaming platform
+    "stirling-pdf" # Local PDF editing and conversion tools
     "the-unarchiver" # Archive extraction utility
+    "tuguidragos/tap/peel" # Peel from tuguidragos/tap
     "visual-studio-code" # Source code editor
     "whatsapp" # Messaging app
     # "zoom"                                  # Video conferencing
@@ -89,7 +103,7 @@
   homebrew.masApps = {
     # "1Blocker"              = 1365531024;   # Safari ad blocker
     # "Accelerate"            = 1459809092;   # Download manager
-    "Amphetamine" = 937984704; # Keep Mac awake
+    # "Amphetamine" = 937984704; # Keep Mac awake
     # "AdGuard for Safari"    = 1440147259;   # Safari ad blocker
     # "Auto HD FPS for YouTube" = 1546729687; # Auto HD YouTube
     # "Bakery"                = 1575220747;   # Icon generator

@@ -9,12 +9,12 @@
     ./AppCleaner.nix
     ./AppleConfigurator.nix
     ./BetterDisplay.nix
-    ./BrotherPrintScan.nix
+    # ./BrotherPrintScan.nix
     ./Calibre.nix
     ./Claude.nix
     ./ClaudeCode.nix
     ./CoconutBattery.nix
-    ./Conductor.nix
+    # ./Conductor.nix
     ./Cursor.nix
     ./DeepL.nix
     # ./Dia.nix  # excluded: running earlybirds
@@ -28,8 +28,8 @@
     ./Hush.nix
     ./IINA.nix
     ./ImageOptim.nix
-    ./Jackett.nix
-    ./Jellyfin.nix
+    # ./Jackett.nix
+    # ./Jellyfin.nix
     ./KarabinerElements.nix
     ./KarabinerEventViewer.nix
     ./LocalSend.nix

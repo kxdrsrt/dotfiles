@@ -195,3 +195,44 @@ parallels_for_mac.txt
 # MCP secrets
 mcp.env
 .mcp.env
+
+# MCP: Login-Tokens, Logs, Screenshots (nie versionieren)
+.mcp-auth/
+.ms-365-mcp-server/
+.email-mcp/
+.apple-mcps/
+.playwright-mcp/
+.mcp.env
+.figma-console-mcp.env
+.copilot/mcp-backups/
+.copilot/mcp-tools/
+
+# Toolchains, caches, build output
+.cargo/
+.rustup/
+.docker/
+.impeccable/
+.pymobiledevice3/
+.antigravity-ide/
+.cleanyourtv/
+.macos-rufus/
+.agents/
+.vscode/agent-plugins/
+build/
+
+# Projects & cloned repos (own git repos)
+Dev/
+Artcraft/
+apple-design-skill/
+emilkowalski-skills/
+
+# Cloud/CLI credentials & app state
+.config/gcloud/
+.config/rclone/
+.config/cagent/
+.config/burningro/
+.config/immowert/
+
+# Backups
+*.bak*
+.claude.json.backup

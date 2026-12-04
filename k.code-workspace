@@ -45,5 +45,10 @@
     "git.ignoreLimitWarning": true,
     "git.repositoryScanMaxDepth": 3,
     "git.autoRepositoryDetection": true,
+    "git.ignoredRepositories": [
+      "/Users/k/build/rathena-og",
+      "/Users/k/build/rustygrf-src",
+      "/Users/k/build/roen/ROenglishRE",
+    ],
   },
 }

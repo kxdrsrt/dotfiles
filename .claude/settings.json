@@ -1,0 +1,15 @@
+{
+  "enabledPlugins": {
+    "impeccable@impeccable": true,
+    "design@anthropic-plugin-directory": true
+  },
+  "extraKnownMarketplaces": {
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    }
+  },
+  "agentPushNotifEnabled": true
+}

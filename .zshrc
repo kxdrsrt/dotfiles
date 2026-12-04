@@ -68,13 +68,6 @@ alias ls='ls -Gh'                # Color + human-readable sizes (macOS)
 alias o='open .'                 # Open current dir in Finder
 alias x='exit'                   # Exit terminal
 alias rs='source ~/.zshrc'       # Reload shell config
-(( ${+aliases[thnvpn]} )) && unalias thnvpn
-thnvpn() {
-  sudo -v || return
-  local vpn_password
-  vpn_password=$(security find-generic-password -s 'THN VPN' -a 'sertka81878' -w) || return
-  printf '%s\n' "$vpn_password" | sudo /opt/homebrew/bin/openconnect --protocol=gp --no-dtls --user=sertka81878 --passwd-on-stdin vpn.ohmportal.de
-}
 alias shutdown='sudo shutdown -h now' # Shutdown the system
 alias dia='open -a Dia'          # Launch Dia browser
 alias dark='osascript -e "tell app \"System Events\" to tell appearance preferences to set dark mode to not dark mode"' # Toggle dark mode
@@ -199,8 +192,6 @@ export PATH="$HOME/.local/bin:$PATH"
 # Jellyfin: launch app + keep Mac awake while server runs
 alias jf='open -a Jellyfin && sleep 4 && caffeinate -s -w $(pgrep -x jellyfin) &'
 
-# YE - PC-YY (Yasin) via SSH
-alias ye-pc='ssh -p 2222 YY@y-engineering.tplinkdns.com'
 # The following lines have been added by Docker Desktop to enable Docker CLI completions.
 fpath=(/Users/k/.docker/completions $fpath)
 autoload -Uz compinit
@@ -210,9 +201,6 @@ autoload -Uz compinit
 # Added by Antigravity IDE
 export PATH="/Users/k/.antigravity-ide/antigravity-ide/bin:$PATH"
 
-# SSH to Tim Brown's Mac mini (Tailscale)
-alias tim='ssh -i ~/.ssh/k_key -o IdentitiesOnly=yes timbrown@100.85.114.12'
-
 # K-Web-Studios Server: Root-Login ist deaktiviert; kroot = Root-Shell über deploy+sudo
 alias kroot='ssh -t kws sudo -i'
 alias kws='ssh kws'
@@ -220,3 +208,6 @@ alias kws='ssh kws'
 # K-Web-Studios: Easypanel über SSH-Tunnel öffnen
 alias kpanel='~/Dev/k-web-studios/scripts/panel-tunnel.sh open'
 setopt interactive_comments
+
+# Private/host-specific aliases and credentials references (not versioned)
+[[ -f ~/.zshrc.local ]] && source ~/.zshrc.local

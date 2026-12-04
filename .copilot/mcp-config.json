@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "tailscale": {
+      "type": "stdio",
+      "command": "/Users/k/.copilot/mcp-tools/tailscale-mcp.sh",
+      "args": [],
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

@@ -1,5 +1,6 @@
 # AI tools
-.claude/
+.claude/*
+!.claude/settings.json
 .claude.json
 .claude.json.tmp*
 .continue/
@@ -125,7 +126,10 @@ parallels_for_mac.txt
 .autom4te.cache/requests
 .autom4te.cache/traces.0
 .codex/
-.copilot/
+.copilot/*
+!.copilot/instructions/
+!.copilot/mcp-config.json
+!.copilot/mcp-tools/
 .cursor/ai-tracking/
 .cursor/extensions/
 .cursor/ide_state.json
@@ -204,8 +208,6 @@ mcp.env
 .playwright-mcp/
 .mcp.env
 .figma-console-mcp.env
-.copilot/mcp-backups/
-.copilot/mcp-tools/
 
 # Toolchains, caches, build output
 .cargo/
@@ -238,3 +240,6 @@ emilkowalski-skills/
 .claude.json.backup
 .zshrc.backup
 .config/karabiner/automatic_backups/
+
+# Private shell config
+.zshrc.local

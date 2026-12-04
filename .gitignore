@@ -243,3 +243,7 @@ emilkowalski-skills/
 
 # Private shell config
 .zshrc.local
+
+# Local tool state / backups
+.mcp-inspector/
+plane-backup-local/

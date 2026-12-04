@@ -236,3 +236,5 @@ emilkowalski-skills/
 # Backups
 *.bak*
 .claude.json.backup
+.zshrc.backup
+.config/karabiner/automatic_backups/

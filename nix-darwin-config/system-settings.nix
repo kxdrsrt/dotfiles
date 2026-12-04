@@ -20,10 +20,10 @@ in
   # Activation Scripts
   # ============================================================================
   system.activationScripts.postActivation.text = ''
-    # Universal Access (SIP-protected domain, must use sudo)
-    sudo defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true
-    sudo defaults write com.apple.universalaccess reduceMotion -bool false
-    sudo defaults write com.apple.universalaccess reduceTransparency -bool true
+    # Universal Access (SIP-protected domain, written as root)
+    defaults write com.apple.universalaccess closeViewScrollWheelToggle -bool true
+    defaults write com.apple.universalaccess reduceMotion -bool false
+    defaults write com.apple.universalaccess reduceTransparency -bool true
 
     # Archive Utility (sandboxed — must run as user)
     sudo -u ${user} defaults write "${containerPrefs "com.apple.archiveutility"}" "dearchive-move-after" -string "$HOME/.Trash"
@@ -31,10 +31,10 @@ in
 
     # Gatekeeper — on Sequoia+ requires manual confirmation in System Settings afterward
     # (Privacy & Security → Allow applications downloaded from → Anywhere)
-    sudo spctl --master-disable || true
+    spctl --master-disable || true
 
     # Energy — turn display off after 20 minutes of inactivity
-    sudo pmset -a displaysleep 20
+    pmset -a displaysleep 20
 
     # Apply settings without logout/login cycle
     /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
@@ -58,9 +58,6 @@ in
         /usr/bin/xattr -dr com.apple.quarantine "$app" 2>/dev/null || true
       done
     done
-
-    # Set Dia as default browser (may prompt for confirmation on first run)
-    # sudo -u ${user} open -a "Dia" --args --make-default-browser 2>/dev/null || true  # excluded: running earlybirds
 
   '';
 

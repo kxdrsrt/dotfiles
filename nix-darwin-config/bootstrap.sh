@@ -385,18 +385,15 @@ sudo chown -R "$USER":"$(id -gn)" /opt/homebrew 2>/dev/null || true
 sudo chmod -R u+rwX /opt/homebrew 2>/dev/null || true
 
 # --- 10. SYSTEM ACTIVATION ---
-# Env vars feed the flake's builtins.getEnv calls (requires --impure).
-DETECTED_USER="$USER"
-DETECTED_ARCH="$(uname -m)"
+# User and architecture come from the host profile in flake.nix (pure evaluation).
 echo "❄️  Applying system configuration..."
-echo "   Host: $TARGET_HOSTNAME | User: $DETECTED_USER | Arch: $DETECTED_ARCH"
+echo "   Host: $TARGET_HOSTNAME | User: $USER | Arch: $(uname -m)"
 
 # Determinate Nix (arm64) enables nix-command + flakes by default.
 # Vanilla Nix (x86_64) does not — pass the features inline so this
 # session can bootstrap without needing a restart first.
 if [[ $(uname -m) == "arm64" ]]; then
-    sudo -H env NIXDARWIN_USER="$DETECTED_USER" NIXDARWIN_ARCH="$DETECTED_ARCH" \
-        nix run nix-darwin -- switch --flake .#"$TARGET_HOSTNAME" --impure
+    sudo -H nix run nix-darwin -- switch --flake .#"$TARGET_HOSTNAME"
 else
     # Intel: `nix run nix-darwin` fetches a nix-darwin binary whose closure
     # contains nix libs compiled for macOS 14+ — these crash on Ventura (13).
@@ -410,13 +407,11 @@ else
     sleep 3
 
     echo "❄️  Building system derivation (Intel / Ventura-compatible path)..."
-    sudo -H env NIXDARWIN_USER="$DETECTED_USER" NIXDARWIN_ARCH="$DETECTED_ARCH" \
-        nix --extra-experimental-features 'nix-command flakes' \
+    sudo -H nix --extra-experimental-features 'nix-command flakes' \
         build ".#darwinConfigurations.$TARGET_HOSTNAME.system" \
-        --impure --out-link /tmp/nix-darwin-first-boot
+        --out-link /tmp/nix-darwin-first-boot
     echo "❄️  Activating system configuration..."
-    sudo -H env NIXDARWIN_USER="$DETECTED_USER" NIXDARWIN_ARCH="$DETECTED_ARCH" \
-        /tmp/nix-darwin-first-boot/activate
+    sudo -H /tmp/nix-darwin-first-boot/activate
 fi
 
 echo "🔓 Removing quarantine flags from cask-installed apps..."

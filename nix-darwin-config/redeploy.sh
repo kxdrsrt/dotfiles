@@ -14,30 +14,35 @@ fi
 
 # --- CONFIGURATION ---
 FLAKE_DIR="$HOME/nix-darwin-config"
-# Hostname-Argument optional: ./redeploy.sh iMac
-# Ohne Argument: lokalen Hostnamen verwenden (muss Flake-Key matchen)
-TARGET_CONFIG="${1:-$(/usr/sbin/scutil --get LocalHostName)}"
-
-# --- AUTO-DETECTION ---
-DETECTED_USER="$USER"
-DETECTED_ARCH="$(uname -m)"
+# Usage: ./redeploy.sh [hostname] [--update]
+#   hostname  optional, e.g. iMac; default is the local hostname (must match a flake key)
+#   --update  also update all flake inputs (flake.lock) before rebuilding
+TARGET_CONFIG=""
+UPDATE_INPUTS=0
+for arg in "$@"; do
+    case "$arg" in
+        -u|--update) UPDATE_INPUTS=1 ;;
+        *) TARGET_CONFIG="$arg" ;;
+    esac
+done
+TARGET_CONFIG="${TARGET_CONFIG:-$(/usr/sbin/scutil --get LocalHostName)}"
 
 cd "$FLAKE_DIR" || exit 1
 
-# Update all flake inputs and lock file
-echo "🔒 Updating all flake inputs..."
-nix flake update 2>&1 || true
+if [ "$UPDATE_INPUTS" -eq 1 ]; then
+    echo "🔒 Updating all flake inputs..."
+    nix flake update
+fi
 
 # Make new untracked files visible to the Nix evaluator without fully staging them
 echo "🔍 Making new files visible to Nix..."
 git add -N .
 
-# Rebuild and switch — env vars are passed explicitly so flake.nix can read them
 # darwin-rebuild uses the nix-darwin version pinned in flake.lock (unlike `nix run nix-darwin`)
 echo "❄️  Rebuilding nix-darwin..."
-echo "   Host: $TARGET_CONFIG | User: $DETECTED_USER | Arch: $DETECTED_ARCH"
-sudo -H env PATH="$PATH:/nix/var/nix/profiles/system/sw/bin:/nix/var/nix/profiles/default/bin" NIXDARWIN_USER="$DETECTED_USER" NIXDARWIN_ARCH="$DETECTED_ARCH" \
-  darwin-rebuild switch --flake .#"$TARGET_CONFIG" --impure
+echo "   Host: $TARGET_CONFIG"
+sudo -H env PATH="$PATH:/nix/var/nix/profiles/system/sw/bin:/nix/var/nix/profiles/default/bin" \
+  darwin-rebuild switch --flake .#"$TARGET_CONFIG"
 
 echo "🔓 Removing quarantine flags from installed apps..."
 # Per-app loop so a single failure cannot abort the rest; covers system and

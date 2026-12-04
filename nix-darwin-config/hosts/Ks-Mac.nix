@@ -29,18 +29,17 @@
   # ── Dock ─────────────────────────────────────────────────────────────────────
   system.defaults.dock.persistent-apps = [
     "/System/Applications/Mail.app"
-    "/Applications/Dia.app"
     "/Applications/WhatsApp.app"
-    "/Users/${user}/Applications/Gemini.app"
-    "/Users/${user}/Applications/NotebookLM.app"
+    "/Applications/Search.app"
+    "/Applications/Claude.app"
     "/Applications/Notion.app"
     "/System/Applications/Notes.app"
-    "/System/Applications/Photos.app"
     "/System/Applications/Reminders.app"
+    "/System/Applications/Photos.app"
     "/System/Applications/Calendar.app"
     "/System/Applications/Passwords.app"
+    "/Applications/MacWhisper.app"
     "/Applications/Spotify.app"
-    "/System/Applications/System Settings.app"
     "/Applications/Visual Studio Code.app"
   ];
 
@@ -61,7 +60,6 @@
     #"alcove" # Dynamic Island for macOS
     # "calibre"                             # temporarily skipped — re-enable on WiFi
     "claude" # AI assistant by Anthropic
-    "claude-code@latest" # AI-powered code assistant (rolling release channel)
     # "conductor" # AI-powered file manager
     # "cursor" # Code editor with AI assistance
     "discord" # Voice, video, and text chat
@@ -69,20 +67,20 @@
     "imageoptim" # Image optimization tool
     # "jellyfin" # Self-hosted media server (Apple Silicon VideoToolbox HWA)
     "karabiner-elements" # Keyboard customization tool
+    "macwhisper" # Audio transcription tool
     "microsoft-edge" # Microsoft's Chromium browser
     "microsoft-teams" # Communication platform
-    "moonlight" # NVIDIA GameStream client
     "netnewswire" # RSS reader
+    "nextcloud-office" # Nextcloud document editor
     "notion" # All-in-one workspace
     "notion-calendar" # Calendar companion for Notion
     "nvidia-geforce-now" # Cloud gaming service
+    "openscreens" # Remote desktop client
     "obsidian" # Knowledge base and note-taking app
-    # "playcover-community" # iOS app sideloader for Apple Silicon
     # "protonvpn" # ProtonVPN client
     "tailscale-app" # VPN and zero-config networking
     "telegram" # Messaging app
-    "thebrowsercompany-dia" # The Browser Company's Dia
-    "warp" # Modern AI-powered terminal
+    "search-browser" # Search browser
   ];
 
   # ── ARM-specific MAS Apps ───────────────────────────────────────────────────

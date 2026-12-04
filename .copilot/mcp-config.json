@@ -7,6 +7,31 @@
       "tools": [
         "*"
       ]
+    },
+    "context7": {
+      "type": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "tools": [
+        "*"
+      ]
+    },
+    "uimax": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "uimax-mcp@latest"
+      ],
+      "tools": [
+        "*"
+      ]
+    },
+    "higgsfield": {
+      "type": "http",
+      "url": "https://mcp.higgsfield.ai/mcp",
+      "tools": [
+        "*"
+      ]
     }
   }
 }

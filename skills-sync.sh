@@ -7,10 +7,11 @@ set -eu
 TARGETS=(~/.copilot/skills ~/.claude/skills)
 BACKUP=~/.cache/skills-sync-backup/$(date +%Y%m%d-%H%M%S)
 
-# <repo>:<path to the folder that contains one subfolder per skill>
+# <repo>:<folder inside the repo that contains one subfolder per skill, "." for the repo root>
 SOURCES=(
   ~/emilkowalski-skills:skills
   ~/apple-design-skill:skills
+  ~/higgsfield-skills:.
 )
 # Emil's "apple-design" would clash with dickwu's apple-design, so it is installed as "emil-apple-design".
 RENAME_FROM=emilkowalski-skills/skills/apple-design
@@ -34,7 +35,8 @@ done
 
 for entry in $SOURCES; do
   repo=${entry%%:*}; sub=${entry##*:}
-  for d in "$repo/$sub"/*/(N); do
+  base=$repo; [ "$sub" = . ] || base=$repo/$sub
+  for d in "$base"/*/(N); do
     d=${d%/}; name=${d:t}
     [ -f "$d/SKILL.md" ] || continue
     if [ "${d#$HOME/}" = "$RENAME_FROM" ]; then

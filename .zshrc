@@ -1,10 +1,12 @@
 # ─── Environment ──────────────────────────────────────────────────────────────
 export PROMPT='%F{green}🅺 @%m%f:%F{blue}%~%f '
 export EDITOR=nano
-export BROWSER="open -a Dia"
+export BROWSER="open -a Search"
 export HOMEBREW_NO_QUARANTINE=1
 export HOMEBREW_NO_ASK=1
 export HOMEBREW_NO_ANALYTICS=1
+export HOMEBREW_NO_ENV_HINTS=1
+export HOMEBREW_AUTO_UPDATE_SECS=86400
 export SUPABASE_NO_TELEMETRY=1
 export DETSYS_TELEMETRY_OPT_OUT=1
 export FLUTTER_SUPPRESS_ANALYTICS=1

@@ -268,3 +268,8 @@ higgsfield-skills/
 # Local tool state / backups
 .mcp-inspector/
 plane-backup-local/
+
+# Superwhisper: recordings are private audio/transcripts (repo is PUBLIC); settings not reviewed yet
+superwhisper/recordings/
+superwhisper/models/
+superwhisper/settings/

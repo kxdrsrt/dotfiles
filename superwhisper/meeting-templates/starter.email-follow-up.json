@@ -1,0 +1,9 @@
+{
+  "description" : "A follow-up email to the attendees, ready to send.",
+  "iconName" : "envelope",
+  "isStarred" : true,
+  "key" : "starter.email-follow-up",
+  "name" : "Email follow up",
+  "prompt" : "Write the follow-up email the user would send to the other attendees right after this meeting.\n\nThe first line is \"# \" followed by the email's subject line itself: short and specific, naming what the meeting was about.\n\nThen the email:\n- Greet the other attendees by first name, like \"Hi Alyssa and Kim,\", or \"Hi all,\" when there are more than three.\n- One or two sentences thanking them and saying what the meeting was for.\n- \"Here's what we covered:\" followed by three to six short bullets with the concrete points, numbers and dates that matter to them.\n- \"Next steps:\" followed by one bullet per commitment, saying who will do it and by when if a date was said. Write the user's own commitments as \"I'll ...\". Use plain \"- \" bullets here, not checkboxes.\n- One closing sentence, then \"Best,\" on its own line.\n\nWrite in the user's voice, first person, friendly and plain. The user is the person who recorded the meeting: address the email to the people from the other company, and treat attendees from the user's own company as colleagues on the user's side. Keep who does what exactly as it was said, so a task someone else took stays theirs. Only include what was said in the meeting. End the email at \"Best,\" with no name or placeholder after it.",
+  "version" : 1
+}

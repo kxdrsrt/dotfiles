@@ -1,0 +1,33 @@
+{
+  "activationApps" : [
+
+  ],
+  "activationSites" : [
+
+  ],
+  "autocapitalizeInsert" : true,
+  "contextFromActiveApplication" : false,
+  "contextFromClipboard" : false,
+  "contextFromSelection" : false,
+  "contextTemplate" : "Use the copied text as context to complete this task.\n\nCopied text: ",
+  "description" : "",
+  "diarize" : false,
+  "iconName" : "",
+  "key" : "custom",
+  "language" : "es",
+  "languageModelID" : "tiny-aya-global-q4_k_m",
+  "literalPunctuation" : false,
+  "name" : "Spanisch nach Deutsch",
+  "prompt" : "Der Text ist gesprochenes Spanisch. Übersetze ihn vollständig ins Deutsche. Korrigiere dabei offensichtliche Erkennungsfehler und setze Satzzeichen. Gib nur die deutsche Übersetzung aus, ohne Kommentare, Erklärungen oder Anführungszeichen. Behalte Namen bei.",
+  "promptExamples" : [
+
+  ],
+  "realtimeOutput" : false,
+  "script" : "",
+  "scriptEnabled" : false,
+  "translateToEnglish" : false,
+  "type" : "custom",
+  "useSystemAudio" : false,
+  "version" : 1,
+  "voiceModelID" : "cohere-transcribe-q4"
+}

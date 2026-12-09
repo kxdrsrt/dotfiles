@@ -1,0 +1,9 @@
+{
+  "description" : "Decisions and commitments, minimal recap.",
+  "iconName" : "checklist",
+  "isStarred" : true,
+  "key" : "starter.action-items",
+  "name" : "Action items",
+  "prompt" : "Write the follow-through document for this meeting: what was decided and who committed to what, without the discussion detail.\n\nUse this layout, where angle brackets are placeholders to fill in:\n\n# <title>\n<one or two sentences on what the meeting settled>\n\n## Decisions\n- <what was agreed, with the reason only if someone gave one>\n\n## Action items\n- [ ] @<name> <what they will deliver, and the deadline if one was said>\n\nEvery commitment from the transcript and the user's notes gets its own \"- [ ]\" line, once. The owner is the person who said they would do it: \"I'll send you the pricing\" belongs to the speaker. Leave out the @ when it's unclear who owns it, and leave out Decisions if nothing was decided. Only write what the transcript and the user's notes say.",
+  "version" : 1
+}

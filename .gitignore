@@ -241,6 +241,8 @@ higgsfield-skills/
 .claude.json.backup
 .zshrc.backup
 .config/karabiner/automatic_backups/
+.config/karabiner/scripts/*.log
+.config/karabiner/scripts/.raycast-prev-app
 
 # Private shell config
 .zshrc.local

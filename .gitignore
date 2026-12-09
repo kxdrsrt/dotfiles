@@ -1,6 +1,24 @@
 # AI tools
 .claude/*
 !.claude/settings.json
+# Repo is PUBLIC: never track these. They are already covered by .claude/* above and are listed
+# explicitly so loosening the wildcard later cannot leak them.
+.claude/projects/
+.claude/plugins/
+.claude/skills/
+.claude/file-history/
+.claude/shell-snapshots/
+.claude/session-env/
+.claude/cache/
+.claude/uploads/
+.claude/backups/
+.claude/sessions/
+.claude/state/
+.claude/telemetry/
+.claude/spares/
+.claude/mcp-needs-auth-cache.json
+.claude/.claude.json
+.claude/.last-cleanup
 .claude.json
 .claude.json.tmp*
 .continue/

@@ -618,7 +618,10 @@
                                 ],
                                 "to": [
                                     {
-                                        "consumer_key_code": "dictation"
+                                        "key_code": "spacebar",
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
                                     }
                                 ]
                             },
@@ -852,31 +855,57 @@
                         ]
                     },
                     {
-                        "description": "Tap right Option for Dictation (hold = normal Option)",
+                        "description": "MacBook F5 (Diktat-Taste) startet Superwhisper (Option+Leertaste)",
                         "manipulators": [
                             {
                                 "type": "basic",
                                 "from": {
-                                    "key_code": "right_option",
+                                    "consumer_key_code": "dictation",
                                     "modifiers": {
                                         "optional": [
-                                            "any"
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "conditions": [
+                                    {
+                                        "type": "device_if",
+                                        "identifiers": [
+                                            {
+                                                "is_built_in_keyboard": true
+                                            }
+                                        ]
+                                    }
+                                ],
+                                "to": [
+                                    {
+                                        "key_code": "spacebar",
+                                        "modifiers": [
+                                            "left_option"
+                                        ]
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "description": "Home öffnet Finder (Benutzerordner)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "home",
+                                    "modifiers": {
+                                        "optional": [
+                                            "caps_lock"
                                         ]
                                     }
                                 },
                                 "to": [
                                     {
-                                        "key_code": "right_option"
+                                        "shell_command": "/usr/bin/open ~"
                                     }
-                                ],
-                                "to_if_alone": [
-                                    {
-                                        "consumer_key_code": "dictation"
-                                    }
-                                ],
-                                "parameters": {
-                                    "basic.to_if_alone_timeout_milliseconds": 300
-                                }
+                                ]
                             }
                         ]
                     },
@@ -1295,7 +1324,8 @@
                     "identifiers": {
                         "is_keyboard": true
                     },
-                    "ignore": false
+                    "ignore": false,
+                    "simple_modifications": []
                 },
                 {
                     "identifiers": {
@@ -1303,7 +1333,8 @@
                         "product_id": 50504,
                         "vendor_id": 1133
                     },
-                    "ignore": true
+                    "ignore": true,
+                    "simple_modifications": []
                 },
                 {
                     "identifiers": {
@@ -1319,16 +1350,6 @@
                             "to": [
                                 {
                                     "key_code": "fn"
-                                }
-                            ]
-                        },
-                        {
-                            "from": {
-                                "key_code": "home"
-                            },
-                            "to": [
-                                {
-                                    "key_code": "dashboard"
                                 }
                             ]
                         },
@@ -1373,16 +1394,6 @@
                             "to": [
                                 {
                                     "key_code": "fn"
-                                }
-                            ]
-                        },
-                        {
-                            "from": {
-                                "key_code": "home"
-                            },
-                            "to": [
-                                {
-                                    "key_code": "dashboard"
                                 }
                             ]
                         },

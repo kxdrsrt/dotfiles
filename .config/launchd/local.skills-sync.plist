@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Daily skill sync (see ~/skills-sync.sh). Source of truth lives in the dotfiles repo; install on a Mac with:
+    ln -sf ~/.config/launchd/local.skills-sync.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.skills-sync.plist
+  Uninstall: launchctl bootout gui/$(id -u)/local.skills-sync && rm ~/Library/LaunchAgents/local.skills-sync.plist
+  Run now:   launchctl kickstart gui/$(id -u)/local.skills-sync        Log: ~/Library/Logs/skills-sync.log
+  No user name or path is hardcoded; $HOME is resolved by the shell at run time.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>local.skills-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>-c</string>
+    <string>{ echo "== $(date '+%Y-%m-%d %H:%M:%S')"; "$HOME/skills-sync.sh" --notify; } &gt;&gt; "$HOME/Library/Logs/skills-sync.log" 2&gt;&amp;1</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+  </dict>
+  <!-- daily 09:30; if the Mac was asleep, launchd runs it after wake. Also once at login. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key><integer>9</integer>
+    <key>Minute</key><integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>ProcessType</key>
+  <string>Background</string>
+  <key>LowPriorityIO</key>
+  <true/>
+</dict>
+</plist>

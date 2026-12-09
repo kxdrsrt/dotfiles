@@ -23,6 +23,7 @@
       )
       [
         "supabase/tap"
+        "thsnkhn/harbor"
         "tuguidragos/tap"
         "yaviral17/macos-rufus"
       ];

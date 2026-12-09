@@ -64,6 +64,7 @@
     # "cursor" # Code editor with AI assistance
     "discord" # Voice, video, and text chat
     "figma" # Vector graphics editor
+    "harbor" # Download manager for URLs, magnets, and torrents
     "imageoptim" # Image optimization tool
     # "jellyfin" # Self-hosted media server (Apple Silicon VideoToolbox HWA)
     "karabiner-elements" # Keyboard customization tool
@@ -77,6 +78,7 @@
     "nvidia-geforce-now" # Cloud gaming service
     "openscreens" # Remote desktop client
     "obsidian" # Knowledge base and note-taking app
+    "opendisk" # Disk space analyser
     # "protonvpn" # ProtonVPN client
     "tailscale-app" # VPN and zero-config networking
     "telegram" # Messaging app
